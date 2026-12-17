@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Адвокат Анна — Защита ваших прав</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --card-2: #19202e;
+      --gold: #d4af37;
+      --gold-light: #f3d576;
+      --text: #f3f5f8;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0e14;
+      font-weight: 900;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .brand-name small {
+      display: block;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0e14;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-dark {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Главный экран */
+    .hero {
+      padding: 36px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    /* Bento статистика */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+
+    .stat-card b {
+      display: block;
+      font-size: 22px;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .stat-card span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Визитка адвоката */
+    .profile-card {
+      background: linear-gradient(160deg, #171d29 0%, #10141c 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .avatar-box {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+    }
+
+    .profile-card h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .profile-quote {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    /* Секции */
+    section {
+      padding: 44px 0;
+    }
+
+    .sec-title {
+      margin-bottom: 24px;
+    }
+
+    .sec-title small {
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-size: 11px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .sec-title h2 {
+      font-size: clamp(24px, 4vw, 34px);
+    }
+
+    /* Услуги */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-ico {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .card-action {
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Кейсы */
+    .case-tag {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Форма заявки */
+    .form-box {
+      background: linear-gradient(145deg, #161c28 0%, #0f131b 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 24px;
+      padding: 28px 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .form-side h2 {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .form-side p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .benefits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .benefits li::before {
+      content: "✓ ";
+      color: var(--gold-light);
+      font-weight: 900;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    select.input option {
+      background: #131822;
+      color: #fff;
+    }
+
+    textarea.input {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 16px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
+    /* Всплывающее окно статуса */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 16px;
+      right: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #18202e;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+      display: none;
+      z-index: 999;
+    }
+
+    .toast.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid, .form-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-icon">А</div>
+        <div class="brand-name">
+          Анна брильянтовая 
+          <small>Адвокат · Стаж 11 лет</small>
+        </div>
+      </a>
+      <a href="#order" class="btn btn-gold" style="padding: 10px 16px; font-size: 13px;">Записаться</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Главный экран -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-live">
+            <span class="dot"></span>
+            На связи · Разбор ситуации за 15 минут
+          </div>
+          <h1>Защищаю ваши права так, как <span>защищала бы свои</span></h1>
+          <p class="hero-desc">
+            Семейные, уголовные и арбитражные споры любой сложности. Вступаю в дело на любом этапе, выстраиваю сильную стратегию защиты и довожу процесс до результата.
+          </p>
+          <div class="hero-btns">
+            <a href="#order" class="btn btn-gold">Описать ситуацию адвокату →</a>
+            <a href="#cases" class="btn btn-dark">Выигранные дела</a>
+          </div>
+          <div class="stats">
+            <div class="stat-card">
+              <b>94%</b>
+              <span>Побед в судах</span>
+            </div>
+            <div class="stat-card">
+              <b>320+</b>
+              <span>Закрытых дел</span>
+            </div>
+            <div class="stat-card">
+              <b>24/7</b>
+              <span>Срочный выезд</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="avatar-box">⚖️</div>
+          <h3>Анна 
+          </h3>
+          <div class="profile-role">Член Адвокатской палаты</div>
+          <div class="profile-quote">
+            «В законе нет безвыходных ситуаций — есть неверно выбранная стратегия защиты. Работаем строго конфиденциально».
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+      <div class="sec-title">
+        <small>Направления работы</small>
+        <h2>Чем я могу помочь</h2>
+      </div>
+      <div class="grid-cards">
+        <div class="card">
+          <div>
+            <div class="card-ico">💍</div>
+            <h3>Семейные споры</h3>
+            <p>Развод, справедливый раздел квартир и бизнеса, алименты и определение места жительства детей.</p>
+          </div>
+          <button class="card-action" onclick="pickService('Семейные споры')">Обсудить вопрос →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-ico">🛡️</div>
+            <h3>Уголовная защита</h3>
+            <p>Срочный выезд при задержании и обыске, защита на следствии и в суде по экономическим и общеуголовным делам.</p>
+          </div>
+          <button class="card-action" onclick="pickService('Уголовная защита (Срочно)')">Нужна защита →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-ico">🏢</div>
+            <h3>Бизнес и арбитраж</h3>
+            <p>Взыскание долгов с контрагентов, корпоративные споры, защита собственников от субсидиарной ответственности.</p>
+          </div>
+          <button class="card-action" onclick="pickService('Бизнес и арбитраж')">Защитить бизнес →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-ico">🏠</div>
+            <h3>Недвижимость и наследство</h3>
+            <p>Оспаривание сделок, споры с застройщиками, восстановление сроков наследства и признание права собственности.</p>
+          </div>
+          <button class="card-action" onclick="pickService('Недвижимость и наследство')">Проверить документы →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кейсы -->
+    <section id="cases">
+      <div class="sec-title">
+        <small>Судебная практика</small>
+        <h2>Реальные победы клиентов</h2>
+      </div>
+      <div class="grid-cards">
+        <div class="card">
+          <div>
+            <span class="case-tag">Дело выиграно · 2 мес.</span>
+            <h3>Сохранили квартиру за 14,5 млн ₽ при разводе</h3>
+            <p>Супруг пытался вывести жилье через фиктивный договор займа. Доказали мнимость сделки и закрепили долю за клиенткой.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="case-tag">Прекращение дела</span>
+            <h3>Сняли обвинение по ст. 159 УК РФ на следствии</h3>
+            <p>Собрали доказательства невиновности доверителя, провели независимую экспертизу и закрыли дело до суда.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="case-tag">Взыскано 4,8 млн ₽</span>
+            <h3>Вернули деньги за срыв ремонта и неустойку</h3>
+            <p>Подрядчик пропал с авансом. Через суд взыскали сумму договора, неустойку и штраф 50% в пользу клиента.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section id="order">
+      <div class="form-box">
+        <div class="form-side">
+          <h2>Запишитесь на разбор ситуации</h2>
+          <p>Оставьте контакты — заявка мгновенно придет мне в Telegram. Я изучу ваш вопрос, свяжусь с вами и предложу четкий план действий.</p>
+          <ul class="benefits">
+            <li>Первичная экспресс-оценка перспективы дела</li>
+            <li>100% адвокатская тайна с первого сообщения</li>
+            <li>Работаю по договору с фиксированной ценой</li>
+          </ul>
+        </div>
+
+        <form id="leadForm">
+          <div class="field">
+            <label>Ваше имя *</label>
+            <input type="text" id="userName" class="input" placeholder="Например, Александр" required>
+          </div>
+
+          <div class="field">
+            <label>Телефон или @username в Telegram *</label>
+            <input type="text" id="userContact" class="input" placeholder="+7 (999) 000-00-00 или @nik" required>
+          </div>
+
+          <div class="field">
+            <label>Категория дела</label>
+            <select id="userTopic" class="input">
+              <option value="Общая консультация">Общая консультация</option>
+              <option value="Семейные споры">Семейные споры</option>
+              <option value="Уголовная защита (Срочно)">Уголовная защита (Срочно)</option>
+              <option value="Бизнес и арбитраж">Бизнес и арбитраж</option>
+              <option value="Недвижимость и наследство">Недвижимость и наследство</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Кратко опишите суть вопроса</label>
+            <textarea id="userMsg" class="input" placeholder="Опишите ситуацию в двух словах..."></textarea>
+          </div>
+
+          <button type="submit" id="sendBtn" class="btn btn-gold" style="width: 100%; font-size: 15px;">
+            Отправить заявку адвокату Ане
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Частые вопросы -->
+    <section id="faq">
+      <div class="sec-title">
+        <small>Вопросы и ответы</small>
+        <h2>Важно знать перед обращением</h2>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <span>Сколько стоит первичная консультация?</span>
+          <b>+</b>
+        </button>
+        <div class="faq-body">
+          Краткий разбор по телефону или в Telegram — бесплатно. Подробный анализ документов с разработкой стратегии — от 3 000 ₽ (при заключении договора эта сумма идет в счет оплаты).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <span>Работаете ли вы с другими городами?</span>
+          <b>+</b>
+        </button>
+        <div class="faq-body">
+          Да, дистанционно веду дела по всей России: готовлю иски, жалобы, участвую в онлайн-заседаниях судов и при необходимости выезжаю в ваш регион.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Адвокат брильянтовая · Все сведения защищены законом об адвокатской тайне.
+    </div>
+  </footer>
+
+  <!-- Уведомление -->
+  <div id="toast" class="toast">
+    <b id="toastTitle" style="color: var(--gold-light); display: block; margin-bottom: 4px;"></b>
+    <span id="toastText" style="font-size: 13px; color: var(--text);"></span>
+  </div>
+
+  <script>
+    // ====================================================
+    // ВСТАВЬТЕ СЮДА ДАННЫЕ ВАШЕГО TELEGRAM БОТА
+    // ====================================================
+    const BOT_TOKEN = "ВСТАВЬТЕ_ТОКЕН_БОТА";
+    const CHAT_ID = "ВСТАВЬТЕ_ВАШ_CHAT_ID";
+    // ====================================================
+
+    // Выбор услуги по кнопке
+    function pickService(name) {
+      document.getElementById('userTopic').value = name;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Открытие/закрытие FAQ
+    document.querySelectorAll('.faq-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        this.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Показ уведомления
+    function notify(title, text) {
+      const box = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastText').textContent = text;
+      box.classList.add('show');
+      setTimeout(function() {
+        box.classList.remove('show');
+      }, 4500);
+    }
+
+    // Отправка заявки в Telegram
+    document.getElementById('leadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('sendBtn');
+      const name = document.getElementById('userName').value.trim();
+      const contact = document.getElementById('userContact').value.trim();
+      const topic = document.getElementById('userTopic').value;
+      const msg = document.getElementById('userMsg').value.trim() || "Не указано";
+
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Отправка...";
+
+      // Если токен еще не вписан — работает тестовый режим
+      if (BOT_TOKEN === "ВСТАВЬТЕ_ТОКЕН_БОТА" || CHAT_ID === "ВСТАВЬТЕ_ВАШ_CHAT_ID") {
+        setTimeout(() => {
+          notify("Тестовый режим: заявка принята!", "Впишите BOT_TOKEN и CHAT_ID в код, чтобы заявки приходили в Telegram.");
+          this.reset();
+          btn.disabled = false;
+          btn.textContent = oldText;
+        }, 600);
+        return;
+      }
+
+      const text = `⚖️ <b>Новая заявка (Адвокат Анна)</b>\n\n` +
+                   `👤 <b>Имя:</b> ${name}\n` +
+                   `📞 <b>Контакт:</b> <code>${contact}</code>\n` +
+                   `📂 <b>Тема:</b> ${topic}\n` +
+                   `📝 <b>Суть:</b> ${msg}`;
+
+      try {
+        const res = await fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text,
+            parse_mode: 'HTML'
+          })
+        });
+
+        const result = await res.json();
+        if (result.ok) {
+          notify("Заявка отправлена!", "Адвокат Анна свяжется с вами в ближайшее время.");
+          this.reset();
+        } else {
+          notify("Ошибка Telegram", result.description || "Проверьте токен и Chat ID.");
+        }
+      } catch (err) {
+        notify("Ошибка сети", "Не удалось отправить заявку. Проверьте интернет.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    });
+  </script>
+</body>
+</html>
+
